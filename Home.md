@@ -7,7 +7,7 @@ The functionality, dependencies, and the main technologies used for the implemen
  
 ### Search engine consists of three important parts - crawler, index, searching.
 1. crawler : [[media-extractor|https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin]] plugin for Apache Nutch 2.3
-2. index : specific [[schema configuration|https://github.com/KIZI/IRAPI/wiki/Index---Apache-Solr-cores-configuration]] for Apache Solr 4.8
+2. index : specific [schema configuration](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/cores) for Apache Solr 4.8
 3. searching : [[web application|Searching---How-the-search-over-indexed-data-is-done]] operating over indexed data 
 
 ## Search engine with Apache
@@ -21,4 +21,4 @@ For Nutch we implement media-extractor plugin and must very little change the co
 
 ### Index
 [Apache Solr](solr.apache.org) is an advanced search platform based on [Apache Lucene](lucene.apache.org). Major features are powerful full-text search, faceted search, near real-time indexing, database integration and more. Additionally, Solr provides comprehensive web-based administration interfaces.
-This project provides an [[example of configuration|Index---Apache-Solr-cores-configuration]] for media indexes. 
+This project provides an [example schema.xml configuration](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/cores) for media indexes. 
