@@ -1,4 +1,4 @@
-# IRAPI
+# IRAPI = media search engine
 is a **media search engine**, which served within the LinkedTV project for retrieval of additional content (image, video, audio) from a curated list of web sites. It was build for special white-listed hosts, but the concept is easily reusable for any other. It could be used for **crawling images, video,  audio** or any anything else in specified webpage.
 
 The IRAPI was developed on top of the [Apache Nutch 2.3](http://nutch.apache.org/), [Apache Solr 4.8](http://lucene.apache.org/solr/) and [Apache HBase](http://hbase.apache.org/) frameworks. These frameworks are used to gather information from the white-listed websites (Apache Nutch), store them (Apache HBase) and index them for fast retrieval (Apache Solr). All these frameworks are developed and maintained by the non-profit [Apache foundation](http://www.apache.org/) and released under the open-source [Apache Licence 2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
