@@ -8,6 +8,8 @@ Primary it was implemented to crawl images, videos and audios, but the concept i
 * download Nutch 2.3 from [http://nutch.apache.org/downloads.html](http://nutch.apache.org/downloads.html)
 * prepare Nutch Eclipse project as shown in [this tutorial](https://wiki.apache.org/nutch/RunNutchInEclipse)
 
+> Exact versions used are Nutch 2.3, hbase-0.94.14, gora 0.5, Solr 4.8
+
 ## Source preparation
 1.  Copy plugin folder ([media-extractor](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor)) to $NUTCH_HOME/src/plugin/
 
@@ -38,9 +40,10 @@ Primary it was implemented to crawl images, videos and audios, but the concept i
 That is all changes in Nutch. Nothing more.
 
 ## Plugin configuration
-More about plugin preparation to run with Nutch is written on [Nutch wiki]( http://wiki.apache.org/nutch/WritingPluginExample).
+> Plugin preparation to run with Nutch is good described on official [Nutch wiki]( http://wiki.apache.org/nutch/WritingPluginExample).
 
-* [example nutch-site.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/conf/nutch-site.xml)
+### Nutch-site.xml
+Example [nutch-site.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/conf/nutch-site.xml)
 
 * add plugin to used plugins
 
@@ -60,11 +63,12 @@ More about plugin preparation to run with Nutch is written on [Nutch wiki]( http
 </property>
 ```
 
-** [media_multi_index.properties](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/conf/media_multi_index.properties) are properties used for determine the index cores setting
+### Configure properties for indexing
+File [media_multi_index.properties](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/conf/media_multi_index.properties) are properties used for determine the index cores setting.
 
-Format is TYPE\_proprety\_name=VALUE
+Format of one row is TYPE\_proprety\_name=VALUE . TYPE is a name of type (image,video,audio,webpage).
 
-video_solr_url=http://localhost:8983/solr/videocore
+        video_solr_url=http://localhost:8983/solr/videocore
 	video_batch_size=100
 	video_use_auth=false
 	   
@@ -73,13 +77,24 @@ video_solr_url=http://localhost:8983/solr/videocore
 	video_auth_username=username
 	video_auth_passwd=password
 
+With this properties operates class [IndexPool](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/IndexPool.java).
 
-- jak sbuildit
+### One dependecy in PLUGIN_HOME/ivy.xml
 
-## Plugin configuration files
+```
+  <dependencies>
+	<dependency org="org.jsoup" name="jsoup" rev="1.7.2"/>
+  </dependencies>
+```
 
-- jak testovat
+## Build and run
+1. In NUTCH_HOME/default.properties don't forget to change javac.version= 1.6 to javac.version= 1.7
+2. In NUTCH_HOME run `ant runtime`
+> Offten there are problems with dependencies: it can help to run ant -lib ivy deploy, just to download dependencies to the right place.
+3. Setup and start Solr ([Solr tutorial](http://lucene.apache.org/solr/4_2_1/tutorial.html), [example cores](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/cores),[Solr configuration tutorial](http://www.installationpage.com/solr/solr-configuration-tutorial-schema-solrconfig-xml/),[Core admin](https://wiki.apache.org/solr/CoreAdmin))
+4. Run crawling scripts - see [Nutch command line options](https://wiki.apache.org/nutch/CommandLineOptions)
 
+> I recommend you to run first indexing agains SOLR schema.xml with `<dynamicField name="*" type="string" stored="true"  indexed="false"/>`. You will then better see what fields and what content is indexed.
 
 - TODO : popis funkcionality pro samotny kod a popis trid
 
