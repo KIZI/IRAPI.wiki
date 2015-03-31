@@ -1,1 +1,0 @@
-# Media extractor plugin for Apache Nutch 2 - instalation and configuration
