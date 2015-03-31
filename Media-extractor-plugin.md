@@ -96,6 +96,11 @@ With this properties operates class [IndexPool](https://github.com/KIZI/IRAPI/bl
 
 > I recommend you to run first indexing agains SOLR schema.xml with `<dynamicField name="*" type="string" stored="true"  indexed="false"/>`. You will then better see what fields and what content is indexed.
 
+
+5. If everything goes well you could see in your index crawled data. However, this proces and configuration is not so easy. Good luck.
+
+![Solr indexed result](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/indexresult.png)
+
 - TODO : popis funkcionality pro samotny kod a popis trid
 
 ## MediaParseFilter
