@@ -11,21 +11,21 @@ Primary it was implemented to crawl images, videos and audios, but the concept i
 > Exact versions used are Nutch 2.3, hbase-0.94.14, gora 0.5, Solr 4.8
 
 ## Source preparation
-1.  Copy plugin folder ([media-extractor](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor)) to $NUTCH_HOME/src/plugin/
+* Copy plugin folder ([media-extractor](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor)) to $NUTCH_HOME/src/plugin/
 
 `cp -r media-extractor $NUTCH_HOME/src/plugin/media-extractor`
 
-2. Import folder to Nutch eclipse project
+* Import folder to Nutch eclipse project
 
 ![configure build path Eclipse](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/importmediaextractor.png)
 
-3. There will be red imports. It is because there is a little change in the native Nutch code - we need that NutchDocument return Media, so add it as a new package to _/src/java/org/apache/nutch/media_.
+* There will be red imports. It is because there is a little change in the native Nutch code - we need that NutchDocument return Media, so add folder [org/apache/nutch/media/model](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/org/apache/nutch/media/model) as new package to _NUTCH_HOME/src/java/org/apache/nutch/media_.
 
 `cp media $NUTCH_HOME/src/java/org/apache/nutch/media`
 
 ![red imports Eclipse](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/step_1_import_plugin.png)
 
-4. Change _to org.apache.nutch.indexer.NutchDocument_ or copy from folder [modified_NutchDocument](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/modified_NutchDocument/NutchDocument.java).
+* Change _to org.apache.nutch.indexer.NutchDocument_ or copy from folder [modified_NutchDocument](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/modified_NutchDocument/NutchDocument.java).
 
 `private List<Media> media;`
 
