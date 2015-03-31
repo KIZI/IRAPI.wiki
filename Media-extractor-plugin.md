@@ -37,26 +37,34 @@ Primary it was implemented to crawl images, videos and audios, but the concept i
 
 That is all changes in Nutch. Nothing more.
 
-## Plugin configuration files
-[example nutch-site.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/conf/nutch-site.xml)
+## Plugin configuration
+More about plugin preparation to run with Nutch is written on [Nutch wiki]( http://wiki.apache.org/nutch/WritingPluginExample).
+
+* [example nutch-site.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/conf/nutch-site.xml)
 
 * add plugin to used plugins
 
-` <property>`
-        `<name>plugin.includes</name>`
-        `<value>protocol-http|protocol-httpclient|urlfilter-regex|parse-(xmlhtml|html|more|metatags)|media-extractor|indexer-solr|index-(basic|anchor|metadata|more)|scoring-opic|urlnormalizer-(pass|regex|basic)|language-identifier</value>`
-`</property>`
+```
+<property>
+        <name>plugin.includes</name>
+        <value>protocol-http|protocol-httpclient|urlfilter-regex|parse-(xmlhtml|html|more|metatags)|media-extractor|indexer-solr|index-(basic|anchor|metadata|more)|scoring-opic|urlnormalizer-(pass|regex|basic)|language-identifier</value>
+</property>
+```
 
-* set path to media_multi_index.properties file
+* configure index settings: path to media_multi_index.properties file
 
+```
 <property>
   <name>media.extractor.index.pool.mapping.file.path</name>
   <value>NUTCH_CONFIGURATION_PATH/media_multi_index.properties</value>
-  <description>
-      mapping configuration for separate index strategy
-      example format of line for media type "video" and solr core "videocore" is:
-      
-	video_solr_url=http://localhost:8983/solr/videocore
+</property>
+```
+
+** [media_multi_index.properties](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/conf/media_multi_index.properties) are properties used for determine the index cores setting
+
+Format is TYPE\_proprety\_name=VALUE
+
+video_solr_url=http://localhost:8983/solr/videocore
 	video_batch_size=100
 	video_use_auth=false
 	   
@@ -64,12 +72,8 @@ That is all changes in Nutch. Nothing more.
 	video_use_auth=true
 	video_auth_username=username
 	video_auth_passwd=password
-  </description>
-</property>
 
-### media_multi_index.properties are properties used for determine the index cores setting
 
-[example media_multi_index.properties](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/conf/media_multi_index.properties)
 - jak sbuildit
 
 ## Plugin configuration files
