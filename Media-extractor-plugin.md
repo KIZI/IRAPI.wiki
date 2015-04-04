@@ -81,13 +81,26 @@ Format of one row is TYPE\_proprety\_name=VALUE . TYPE is a name of type (image,
 
 With this properties operates class [IndexPool](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/IndexPool.java).
 
-### One dependecy in PLUGIN_HOME/ivy.xml
+### JSON dependency
 
+PLUGIN_HOME/[ivy.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/ivy.xml)
 ```
   <dependencies>
 	<dependency org="org.jsoup" name="jsoup" rev="1.7.2"/>
   </dependencies>
 ```
+PLUGIN_HOME/[plugin.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/plugin.xml)
+```   
+<runtime>
+      <library name="media-extractor.jar">
+         <export name="*"/>
+      </library>
+	<library name="jsoup-1.7.2.jar"/>  
+   </runtime>
+```
+### plugin.xml
+[plugin.xml file](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/plugin.xml)
+
 
 ## Build and run
 1. In NUTCH_HOME/default.properties don't forget to change javac.version= 1.6 to javac.version= 1.7
