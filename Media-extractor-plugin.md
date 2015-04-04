@@ -2,6 +2,8 @@
 Below is described on media-extractor example how to implement plugin for Nutch 2. Purpose of Media-extractor plugin is to extract different media types from webpage,store and index them. Thus implemented extension points are `ParseFilter`,`IndexingFilter` and `IndexWriter`.
 Primary it was implemented to crawl images, videos and audios, but the concept is reusable for any other entity (for example crawling articles).
 
+Principle and class documentation have separate wiki pages [Media-extractor-plugin,-principle-and-class-documentation](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin,-principle-and-class-documentation).
+
 ## Prerequsities
 * JDK 7
 * ant
@@ -101,23 +103,4 @@ With this properties operates class [IndexPool](https://github.com/KIZI/IRAPI/bl
 
 ![Solr indexed result](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/indexresult.png)
 
-- TODO : popis funkcionality pro samotny kod a popis trid
-
-## MediaParseFilter
-
-## Data serialization
--  [SaveMediaStrategy](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/SaveMediaStrategy.java)
-
-## Extractors
-- ExtractorFactory
-### NodeWalkExtractor
- - example class is 
-### PlainPatternExtractor
-### DOMExtractor
-
-
-
-## [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java)
-- IndexPool, IndexProxy
-- importatnt for indexing and also for cleaning! jobs
-## MediaIndexingFilter
+See also wiki pages [Media-extractor-plugin,-principle-and-class-documentation](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin,-principle-and-class-documentation).
