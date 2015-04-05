@@ -2,6 +2,9 @@
 Media-extractor plugin for Nutch 2 extracts media content from webpages.
 Installation is described on [this wiki page](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin).
 #Principle
+
+TODO sem obrazek principu
+
 ##Parse phase
 Most important is to have direct url of media and some describing text to be indexed. Because each provider has very different approach how to serve their data, there is no easy general solution,so concept of focused _extractors_ was developed. 
 
@@ -53,11 +56,27 @@ TODO - sem rijde obrazek textove serializace
 
 
 ## Index phase
-In index phase there are just one goal, read data and index them properly to right and different SOLR cores (or machines). Because there are more SOLR cores the standard _SolrIndexWriter_ isn't satisfactory. [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java) is implementation of _IndexWriter_ and serves to this special purpose. Indexes are taken from [IndexPool](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/IndexPool.java) accordingly to their media type.
+In index phase there are just one goal, read data and index them properly to right and different SOLR cores (or machines). Because there are more SOLR cores the standard _SolrIndexWriter_ isn't satisfactory. [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java) is implementation of _IndexWriter_ and serves to this special purpose. Indexes are taken from [IndexPool](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/IndexPool.java) accordingly to their media type. Indexes configuration is written in configuration file [media_multi_index.properties](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/conf/media_multi_index.properties) which path has to be written in notch-site.xml
 
-
-/
+```xml
+<property>
+  <name>media.extractor.index.pool.mapping.file.path</name>
+  <value>NUTCH_CONFIGURATION_PATH/media_multi_index.properties</value>
+  <description>
+      mapping configuration for separate index strategy
+      example format of line for media type "video" and solr core "videocore" is:
+      
+	video_solr_url=http://localhost:8983/solr/videocore
+	video_batch_size=100
+	video_use_auth=false
+	   
+	for secure access:
+	video_use_auth=true
+	video_auth_username=username
+	video_auth_passwd=password
+  </description>
+</property>
+```
 
 ## Cleanup
 In [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java) is also implemented basic delete
-
