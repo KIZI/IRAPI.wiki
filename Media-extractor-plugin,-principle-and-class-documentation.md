@@ -1,7 +1,60 @@
-##Principle
-Media-extractor plugin for Nutch 2 extracts media content from webpages. Most important is to have direct url of media and some describing text to be indexed. Because each provider has very different approach how to serve their data,
+##Info
+Media-extractor plugin for Nutch 2 extracts media content from webpages.
+Installation is described on [this wiki page](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin).
+#Principle
+##Parse phase
+Most important is to have direct url of media and some describing text to be indexed. Because each provider has very different approach how to serve their data, there is no easy general solution,so concept of focused _extractors_ was developed. 
 
-> Important notice this is no general solution for extracting video or audio, each provider has very different approach how to
+Before a web page is parsed an _extractor_ for this type of web page should be written. In _extractor_ is described what to extract and how.
+
+Extension point and most important class for parse phase is [MediaExtractorParser](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/MediaExtractorParser.java).
+
+There are three types of extractors `[DOMExtractorJsoup](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/jsoup/DOMExtractorJsoup.java)`,`[NodeWalkExtractor](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/nodewalkextractors/NodeWalkExtractor.java)`,`[PlainTextExtractor](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/plaintex/PlainTextExtractor.java)`. Each type uses different web page content representation as their names suggests.
+
+Extractors are loaded via [ExtractorFactory](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/ExtractorFactory.java).
+> In our project there was no need for any other more complex solution, so in this time the implementation of this interface is hardcoded in [MediaExtractorParser](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/MediaExtractorParser.java) in method _setConf(final Configuration conf)_.
+
+```java
+@Override
+	public void setConf(final Configuration conf) {
+		this.conf = conf;
+		try {
+			this.enricher = new LinkedTVEnrciher(conf);
+		} catch (Exception e) {
+			LOG.error("linkedTv enricher error in initialization : " + e, e);
+		}
+		this.extractorFactory = new SimpleDirectLinkedTVFactory();
+		this.nodeWalkExtractors = extractorFactory.loadNodeWalkExtractors(conf);
+		this.jsoupDomExtractors = extractorFactory.loadDomExtractorsJsoup(conf);
+		this.plainTextExtractors = extractorFactory.loadPlainTextExtractors(conf);
+		this.saveMediaStrategy = new MediaMetadataStrategy();
+		this.normalizer = new SimpleNormalizer();
+	}
+```
+
+### Example Extractors
+In folders [parse/media/jsoup](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/jsoup),[parse/media/plaintex](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/plaintex),[parse/media/nodewalkextractors](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/nodewalkextractors) are example extractors representing some different types of extraction procedures.
+
+* [ImageNodeExtractor](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/nodewalkextractors/ImageNodeExtractor.java) - represents possible solution **how to crawl images in Nutch.**
+* [PlainPatternExtractor](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/plaintex/PlainPatternExtractor.java) searches only valid media urls in plain text (example http://video.com/video.mp4) and adds textual information from header tags.
+* [OGExtractor](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/jsoup/OGExtractor.java) - extracts from _og:_ metadata
+* [ExampleSimpleExtractor](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/jsoup/ExampleSimpleExtractor.java) - most common use case, informations are in some well known structure.
+* [YouTubeExtractor](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/jsoup/YouTubeExtractor.java) - special case for youtube links.
+* [DownloadXMLExtractor](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/jsoup/DownloadXMLExtractor.java) - first finds url of XML metafile, download it and parse this file.
+
+> Note: For some webpages is necessary to fetch source html as it would be rendered in browser. To achieve this see [HtmlUnit library](http://htmlunit.sourceforge.net). Then you still have to change Nutch fetching, or somehow hack it (example duplicate fetching in parse phase only for this types).
+
+### Serialisation and store
+After all media are extracted then must be somewhere stored. In our project we save media to webpage metadata, because there was no need to have it in separate database. This solution can be easily changed accordingly to your project needs, serialization (and deseralization too) is via interface [SaveMediaStrategy](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/SaveMediaStrategy.java) and implementation is set again in [MediaExtractorParser](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/MediaExtractorParser.java) in method _setConf(final Configuration conf)_.
+ Principle of our solution is quiet simple, there is just text in which is written how many media there are, how many key-value pairs for informations about media are written and then pairs itself.
+
+TODO - sem rijde obrazek textove serializace
+
+
+
+## Index phase
+
+
 
 
 ## MediaParseFilter
