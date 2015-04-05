@@ -53,25 +53,11 @@ TODO - sem rijde obrazek textove serializace
 
 
 ## Index phase
+In index phase there are just one goal, read data and index them properly to right and different SOLR cores (or machines). Because there are more SOLR cores the standard _SolrIndexWriter_ isn't satisfactory. [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java) is implementation of _IndexWriter_ and serves to this special purpose. Indexes are taken from [IndexPool](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/IndexPool.java) accordingly to their media type.
 
 
+/
 
+## Cleanup
+In [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java) is also implemented basic delete
 
-## MediaParseFilter
-
-## Data serialization
--  [SaveMediaStrategy](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/SaveMediaStrategy.java)
-
-## Extractors
-- ExtractorFactory
-### NodeWalkExtractor
- - example class is 
-### PlainPatternExtractor
-### DOMExtractor
-
-
-
-## [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java)
-- IndexPool, IndexProxy
-- importatnt for indexing and also for cleaning! jobs
-## MediaIndexingFilter
