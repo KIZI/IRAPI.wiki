@@ -47,6 +47,8 @@ In folders [parse/media/jsoup](https://github.com/KIZI/IRAPI/tree/master/nutch-p
 
 > Note: For some webpages is necessary to fetch source html as it would be rendered in browser. To achieve this see [HtmlUnit library](http://htmlunit.sourceforge.net). Then you still have to change Nutch fetching, or somehow hack it (example duplicate fetching in parse phase only for this types).
 
+![example extracting](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/webpage_extract_example.png)
+
 ### Serialisation and store
 After all media are extracted then must be somewhere stored. In our project we save media to webpage metadata, because there was no need to have it in separate database. This solution can be easily changed accordingly to your project needs, serialization (and deseralization too) is via interface [SaveMediaStrategy](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/SaveMediaStrategy.java) and implementation is set again in [MediaExtractorParser](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/MediaExtractorParser.java) in method _setConf(final Configuration conf)_.
  Principle of our solution is quiet simple, there is just text in which is written how many media there are, how many key-value pairs for informations about media are written and then pairs itself.
