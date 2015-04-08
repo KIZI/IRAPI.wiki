@@ -51,12 +51,10 @@ In folders [parse/media/jsoup](https://github.com/KIZI/IRAPI/tree/master/nutch-p
 After all media are extracted then must be somewhere stored. In our project we save media to webpage metadata, because there was no need to have it in separate database. This solution can be easily changed accordingly to your project needs, serialization (and deseralization too) is via interface [SaveMediaStrategy](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/SaveMediaStrategy.java) and implementation is set again in [MediaExtractorParser](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/MediaExtractorParser.java) in method _setConf(final Configuration conf)_.
  Principle of our solution is quiet simple, there is just text in which is written how many media there are, how many key-value pairs for informations about media are written and then pairs itself.
 
-TODO - sem rijde obrazek textove serializace
-
-
+![serialization format](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/Serializationformat.png)
 
 ## Index phase
-In index phase there are just one goal, read data and index them properly to right and different SOLR cores (or machines). Because there are more SOLR cores the standard _SolrIndexWriter_ isn't satisfactory. [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java) is implementation of _IndexWriter_ and serves to this special purpose. Indexes are taken from [IndexPool](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/IndexPool.java) accordingly to their media type. Indexes configuration is written in configuration file [media_multi_index.properties](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/conf/media_multi_index.properties) which path has to be written in notch-site.xml
+In index phase there are just one goal, read data and index them properly to right and *different SOLR cores (or machines)*. Because there are more SOLR cores the standard _SolrIndexWriter_ isn't satisfactory. [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java) is implementation of _IndexWriter_ and serves to this special purpose. Indexes are taken from [IndexPool](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/IndexPool.java) accordingly to their media type. Indexes configuration is written in configuration file [media_multi_index.properties](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/conf/media_multi_index.properties) which path has to be written in notch-site.xml
 
 ```xml
 <property>
@@ -79,4 +77,4 @@ In index phase there are just one goal, read data and index them properly to rig
 ```
 
 ## Cleanup
-In [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java) is also implemented basic delete
+In [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java) is also implemented a basic delete mechanism.
