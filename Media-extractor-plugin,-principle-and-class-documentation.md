@@ -79,4 +79,6 @@ In index phase there are just one goal, read data and index them properly to rig
 ```
 
 ## Cleanup
-In [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java) is also implemented a basic delete mechanism.
+In [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java) is implemented a basic delete mechanism.
+
+In our project we implemented out of box cleanup and on demand control
