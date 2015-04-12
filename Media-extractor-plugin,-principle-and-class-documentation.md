@@ -6,7 +6,9 @@ Installation is described on [this wiki page](https://github.com/KIZI/IRAPI/wiki
 ##Parse phase
 Most important is to have direct url of media and some describing text to be indexed. Because each provider has very different approach how to serve their data, there is no easy general solution,so concept of focused _extractors_ was developed. 
 
-Before a web page is parsed an _extractor_ for this type of web page should be written. In _extractor_ is described what to extract and how.
+_Extractor_ is an independent interface exposing method *extractMedia*. Classes implementing this
+interface take webpage content (preprocessed or plain) and returns a list of media. Before a web page is parsed an _extractor_ for this type of web page should be written. In _extractor_ is described what to extract and how. Content is preproccessed and provided to extractors. More universal extractors collects mosty only url results are merged to avoid incomplete duplicates. Because of various we
+
 
 Extension point and most important class for parse phase is [MediaExtractorParser](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/MediaExtractorParser.java).
 
