@@ -1,4 +1,6 @@
 #IRAPI search
+This wiki page is relative to (IRAPI search)[https://github.com/KIZI/IRAPI/tree/master/search] project.
+IRAPI search is a demo web appliaction based on Jersey framework, which handles searching over crawled media data in SOLR indexes. It provides only one endpoint and returns results in JSON format.
 
 ## API
 Resource: https://localhost/irapi/media-server/
@@ -32,8 +34,7 @@ Resource: https://localhost/irapi/media-server/
 ```
 
 ## How to search over indexed data?
-This wiki page is relative to (IRAPI search)[https://github.com/KIZI/IRAPI/tree/master/search] project.
-IRAPI search is a demo web appliaction based on Jersey framework, which handles searching over crawled media data in SOLR indexes. It provides only one endpoint and returns results in JSON format. Detail workflow is shown on picture below.
+On the picture below are shown all steps of searching process.
 
 ![IRAPI workflow](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/irapi_workflow.jpg)
 
