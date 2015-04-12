@@ -15,12 +15,6 @@ Resource: https://localhost/irapi/media-server/
      row --> number of items to retrive
           Default: 10
           Example: row=100
-     thd ---> retrieve webpage-media with thd annotations
-          Values: yes/no
-          Default:no
-          Example: thd=yes
-             webpage: annotated content with THD
-             media: on-request annotation of non empty title/description/alt
       media_type ---> specifies media type
           Value:image,video,audio,webpage
           Default:if null,then parsing from query param media_type, if both not specified then default is webpage
@@ -29,10 +23,6 @@ Resource: https://localhost/irapi/media-server/
           Default: false
           Value:true/false
           Example: boost=true
-      domain_source ---> specifies source
-          Value: RBB, SV (upper case)
-          Default: both
-          Example: domain_source=SV
      minHeight ---> minimum height for image
           Default:0
      minWidth ---> minimum width for image
