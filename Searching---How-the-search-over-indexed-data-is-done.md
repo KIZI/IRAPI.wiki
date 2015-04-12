@@ -37,6 +37,13 @@ IRAPI search is a demo web appliaction based on Jersey framework, which handles 
 
 ![IRAPI workflow](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/irapi_workflow.jpg)
 
+1) Query is executed -> run focused searh asynchronously
+2) 
+3)
+4)
+5)
+6) THD is not neccessary, it was enrichment for LinkedTV project
+
 
 Application determines 3 types of query: term query consisting only from one word, phrase query constisting from phrase in quotation mark and multiquery - combination from first to types.
 
