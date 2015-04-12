@@ -3,8 +3,6 @@ Media-extractor plugin for Nutch 2 extracts media content from webpages.
 Installation is described on [this wiki page](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin).
 #Principle
 
-TODO sem obrazek principu
-
 ##Parse phase
 Most important is to have direct url of media and some describing text to be indexed. Because each provider has very different approach how to serve their data, there is no easy general solution,so concept of focused _extractors_ was developed. 
 
