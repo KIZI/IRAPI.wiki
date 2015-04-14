@@ -55,3 +55,6 @@ On the picture below are shown all steps of searching process.
 
 ## Example result with query
 ![example irapi media search](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/irapi_result_2.png)
+
+## Testing
+All main functionalities are covered separately by test in folder [/search/src/test/java/eu/linkedtv/irapi/search/test](https://github.com/KIZI/IRAPI/tree/master/search/src/test/java/eu/linkedtv/irapi/search/test). Here are also only print tests (just print what's happening), this is very usefull for debugging, because there is no need to start server. 
