@@ -1,5 +1,5 @@
 #IRAPI search
-This wiki page is relative to (IRAPI search)[https://github.com/KIZI/IRAPI/tree/master/search] project.
+This wiki page is related to [IRAPI search](https://github.com/KIZI/IRAPI/tree/master/search) project.
 IRAPI search is a demo web appliaction based on Jersey framework, which handles searching over crawled media data in SOLR indexes. It provides only one endpoint and returns results in JSON format.
 
 ## API
