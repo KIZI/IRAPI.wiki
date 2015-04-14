@@ -20,7 +20,7 @@ Resource: https://localhost/irapi/media-server/
       media_type ---> specifies media type
           Value:image,video,audio,webpage
           Default: webpage
-          Example: edia_type=image
+          Example: media_type=image
       boost ---> boost results with time (more current data are boosted)
           Default: false
           Value:true/false
