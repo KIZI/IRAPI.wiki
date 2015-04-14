@@ -53,3 +53,5 @@ On the picture below are shown all steps of searching process.
 
 7) last step is conversion to JSON format provided by class [IrapiConvertor](https://github.com/KIZI/IRAPI/blob/master/search/src/main/java/eu/linkedtv/irapi/search/convert/IrapiConvertor.java)
 
+## Example result with query
+![example irapi media search](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/irapi_result_2.png)
