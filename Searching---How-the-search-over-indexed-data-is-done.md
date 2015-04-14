@@ -44,6 +44,7 @@ On the picture below are shown all steps of searching process.
     * [focused crawler](https://github.com/KIZI/IRAPI/tree/master/focusedcrawler) can put query in direct web sites search fields and index results independently on Nutch. You can see commented code in [class MediaServer](https://github.com/KIZI/IRAPI/blob/master/search/src/main/java/eu/linkedtv/irapi/search/MediaServer.java).
 
 2) Second phase is query execution.
+
    * Firstly are detected query type.
      * Application determines 3 types of query: term query consisting only from one word, phrase query constisting from phrase in quotation mark and multiquery - combination from first to types.
 
