@@ -19,7 +19,7 @@ Resource: https://localhost/irapi/media-server/
           Example: row=100
       media_type ---> specifies media type
           Value:image,video,audio,webpage
-          Default:if null,then parsing from query param media_type, if both not specified then default is webpage
+          Default: webpage
           Example: edia_type=image
       boost ---> boost results with time (more current data are boosted)
           Default: false
