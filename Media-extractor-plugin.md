@@ -101,6 +101,10 @@ PLUGIN_HOME/[plugin.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/
 ### plugin.xml
 [plugin.xml file](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/plugin.xml)
 
+## Write Extractors
+There is no easy general solution how to crawl images, video and audio urls. Each webpage has different approach how to serve data, so there is still need to write own extraction procedure. In this project we don't need any general solution how to load Extractors,so there is hardcoded class [SimpleDirectLinkedTVFactory](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/interfaces/SimpleDirectLinkedTVFactory.java). To implement own extractors change this class.
+
+More about principle on wiki page [Media-extractor-plugin,-principle-and-class-documentation](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin,-principle-and-class-documentation).
 
 ## Build and run
 1. In NUTCH_HOME/default.properties don't forget to change javac.version= 1.6 to javac.version= 1.7
@@ -115,5 +119,3 @@ PLUGIN_HOME/[plugin.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/
 5. If everything goes well you could see in your index crawled data. However, this proces and configuration is not so easy. Good luck.
 
 ![Solr indexed result](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/indexresult.png)
-
-See also wiki pages [Media-extractor-plugin,-principle-and-class-documentation](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin,-principle-and-class-documentation).
