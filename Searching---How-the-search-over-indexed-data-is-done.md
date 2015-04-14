@@ -17,20 +17,22 @@ Resource: https://localhost/irapi/media-server/
      row --> number of items to retrive
           Default: 10
           Example: row=100
-      media_type ---> specifies media type
+     media_type ---> specifies media type
           Value:image,video,audio,webpage
           Default: webpage
           Example: media_type=image
-      boost ---> boost results with time (more current data are boosted)
-          Default: false
+     boost ---> boost results with time (more current data are boosted)
           Value:true/false
-          Example: boost=true
+          Default: false
      minHeight ---> minimum height for image
           Default:0
      minWidth ---> minimum width for image
           Default:0
      minRelevance ---> minimum relevance to return results
           Default:0,1
+     debug ---> shows debug informations
+          Value:true/false
+          Default:false
 ```
 
 ## How to search over indexed data?
