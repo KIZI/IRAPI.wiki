@@ -40,14 +40,16 @@ On the picture below are shown all steps of searching process.
 
 ![IRAPI workflow](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/irapi_workflow.jpg)
 
-1) Query is executed -> run focused searh asynchronously
-2) 
-3)
-4)
-5)
-6) THD is not neccessary, it was enrichment for LinkedTV project
+1) Query is executed -> run focused search asynchronously
+    * [focused crawler](https://github.com/KIZI/IRAPI/tree/master/focusedcrawler) can put query in direct web sites search fields and index results independently on Nutch. You can see commented code in [class MediaServer](https://github.com/KIZI/IRAPI/blob/master/search/src/main/java/eu/linkedtv/irapi/search/MediaServer.java).
 
+2) Second phase is query execution.
+   * Firstly are detected query type.
+     * Application determines 3 types of query: term query consisting only from one word, phrase query constisting from phrase in quotation mark and multiquery - combination from first to types.
 
-Application determines 3 types of query: term query consisting only from one word, phrase query constisting from phrase in quotation mark and multiquery - combination from first to types.
+   * Next process of searching has several steps. First step tries to search on most precise fileds(title,..) with exact match, next step has less strict rules than previous and so on.
 
-Process of searching has several steps. First step tries to search on most precise fileds(title) with exact match, next step has less strict rules than previous and so on.
+3-6) Results are merged,normalized, filtered and can be enriched with any other metadata
+
+7) last step is conversion to JSON format provided by class [IrapiConvertor](https://github.com/KIZI/IRAPI/blob/master/search/src/main/java/eu/linkedtv/irapi/search/convert/IrapiConvertor.java)
+
