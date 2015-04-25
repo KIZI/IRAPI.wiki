@@ -134,6 +134,7 @@ PLUGIN_HOME/[plugin.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/
 ## Build
 1. In NUTCH_HOME/**default.properties** don't forget to change javac.version= 1.6 to **javac.version= 1.7**
 2. In NUTCH_HOME run `ant runtime`
+
 > Offten there are problems with dependencies: it can help to run `ant -lib ivy deploy`, just to download dependencies to the right place.
 
 ## Write Extractors
@@ -153,7 +154,7 @@ More about `extractors` principle on wiki page [Media-extractor-plugin,-principl
 ![Solr indexed result](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/indexresult.png)
 
 ## Final note
-To configure Nutch,Hbase,Solr and add plugin Media-extractor is not so easy. It takes me a month just to get it work somehow. This tutorial from scratch with all instalations I complete in 3 hours. So this is kindly advice to be patient. 
+To configure Nutch, Hbase, Solr and add plugin Media-extractor is not so easy. It takes me a month just to get it work somehow. This tutorial from scratch with all installations I complete in 3 hours. So this is kindly advice to be patient. 
 
 Don't be afraid of any modification in code if you have other Nutch or Solr version.
 
