@@ -13,21 +13,21 @@ Principle and class documentation have separate wiki pages [Media-extractor-plug
 > Exact versions used are Nutch 2.3, hbase-0.94.14, gora 0.5, Solr 4.8
 
 ## Source preparation
-* Copy plugin folder ([media-extractor](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor)) to $NUTCH_HOME/src/plugin/
+* **1)** Copy plugin folder ([media-extractor](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor)) to $NUTCH_HOME/src/plugin/
 
-`cp -r media-extractor $NUTCH_HOME/src/plugin/media-extractor`
+`cp -r IRAPI/nutch-plugin/media-extractor/   apache-nutch-2.3/src/plugin/media-extractor`
 
-* Import folder to Nutch eclipse project
+* **2)** Import folder to Nutch eclipse project
 
 ![configure build path Eclipse](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/importmediaextractor.png)
 
 * There will be red imports. It is because there is a little change in the native Nutch code - we need that NutchDocument return Media, so add folder [org/apache/nutch/media/model](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/org/apache/nutch/media/model) as new package to _NUTCH_HOME/src/java/org/apache/nutch/media_.
 
-`cp media $NUTCH_HOME/src/java/org/apache/nutch/media`
+`cp -r 1. IRAPI/nutch-plugin/media  apache-nutch-2.3/src/java/org/apache/nutch/media`
 
 ![red imports Eclipse](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/step_1_import_plugin.png)
 
-* Change _to org.apache.nutch.indexer.NutchDocument_ or copy from folder [modified_NutchDocument](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/modified_NutchDocument/NutchDocument.java).
+* **3)** Next step is change in _ org.apache.nutch.indexer.NutchDocument_. You can change cope or copy already modified file from folder [modified_NutchDocument](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/modified_NutchDocument/NutchDocument.java).
 
 `private List<Media> media;`
 
