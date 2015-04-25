@@ -21,23 +21,26 @@ Principle and class documentation have separate wiki pages [Media-extractor-plug
 
 ![configure build path Eclipse](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/importmediaextractor.png)
 
-* There will be red imports. It is because there is a little change in the native Nutch code - we need that NutchDocument return Media, so add folder [org/apache/nutch/media/model](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/org/apache/nutch/media/model) as new package to _NUTCH_HOME/src/java/org/apache/nutch/media_.
+* **3)** There will be red imports. It is because there is a little change in the native Nutch code - we need that NutchDocument return Media, so add folder [org/apache/nutch/media/model](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/org/apache/nutch/media/model) as new package to _NUTCH_HOME/src/java/org/apache/nutch/media_.
 
-`cp -r 1. IRAPI/nutch-plugin/media  apache-nutch-2.3/src/java/org/apache/nutch/media`
+`cp -r IRAPI/nutch-plugin/media  apache-nutch-2.3/src/java/org/apache/nutch/media`
 
 ![red imports Eclipse](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/step_1_import_plugin.png)
 
-* **3)** Next step is change in _ org.apache.nutch.indexer.NutchDocument_. You can change cope or copy already modified file from folder [modified_NutchDocument](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/modified_NutchDocument/NutchDocument.java).
+* **4)** Next step is change in _ org.apache.nutch.indexer.NutchDocument_.
+![red NutchDocument Eclipse](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/red_nutchdocument.png)
 
-`private List<Media> media;`
+ You can change code or copy already modified file from folder [modified_NutchDocument](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/modified_NutchDocument/NutchDocument.java).
 
-	`public void addMedia(List<Media> media) {`
-		`this.media = media;`
-	`}`
+```private List<Media> media;
 
-	`public List<Media> getMedia() {`
-		`return media;`
-	`}`
+	public void addMedia(List<Media> media) {
+		this.media = media;
+	}
+
+	public List<Media> getMedia() {
+		return media;
+	}```
 
 That is all changes in Nutch. Nothing more.
 
