@@ -32,7 +32,8 @@ Principle and class documentation have separate wiki pages [Media-extractor-plug
 
  You can change code or copy already modified file from folder [modified_NutchDocument](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/modified_NutchDocument/NutchDocument.java).
 
-```private List<Media> media;
+```
+private List<Media> media;
 
 	public void addMedia(List<Media> media) {
 		this.media = media;
@@ -40,7 +41,8 @@ Principle and class documentation have separate wiki pages [Media-extractor-plug
 
 	public List<Media> getMedia() {
 		return media;
-	}```
+	}
+```
 
 That is all changes in Nutch. Nothing more.
 
