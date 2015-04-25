@@ -143,14 +143,27 @@ There is no easy general solution how to crawl images, video and audio urls. Eac
 More about `extractors` principle on wiki page [Media-extractor-plugin,-principle-and-class-documentation](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin,-principle-and-class-documentation).
 
 ## Run crawling
-1. Setup and start Solr ([Solr tutorial](http://lucene.apache.org/solr/4_2_1/tutorial.html), [example cores](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/cores),[Solr configuration tutorial](http://www.installationpage.com/solr/solr-configuration-tutorial-schema-solrconfig-xml/),[Core admin](https://wiki.apache.org/solr/CoreAdmin))
-2. Run crawling scripts - see [Nutch command line options](https://wiki.apache.org/nutch/CommandLineOptions)
+1. Setup Solr cores
+  * copy [cores](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/cores) to SOLR_CORE_DIR 
+      `cp -r IRAPI/solr-example-conf/cores/ ~/app/solr-5.1.0/server/solr/`
+  * add each core to index
+![Solr adding core](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/add_core.png)
+
+2. Start Solr
+
+> More about setting and configuring Solr - ([Solr tutorial](http://lucene.apache.org/solr/4_2_1/tutorial.html), [example cores](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/cores),[Solr configuration tutorial](http://www.installationpage.com/solr/solr-configuration-tutorial-schema-solrconfig-xml/),[Core admin](https://wiki.apache.org/solr/CoreAdmin))
+
+## Run crawling
+Crawling scripts - see [Nutch command line options](https://wiki.apache.org/nutch/CommandLineOptions) in the simples way you can do:
+
    * `./bin/nutch inject /path/to/injectdir/`
    * `./bin/nutch generate -topN 1` => generated batch id: 1429961238-785567148 containing 1 URLs
    * `./bin/nutch fetch -all`
    * `./bin/nutch parse -all`
    * `./bin/nutch updatedb -all`
    * `./bin/nutch index -D solr.server.url="http://localhost:8983/solr/webpage" -all`
+
+>NOTE: Other SOlr core urls are taken from conf/media_multi_index.properties
 
 > I recommend you to run first indexing agains SOLR schema.xml with `<dynamicField name="*" type="string" stored="true"  indexed="false"/>`. You will then better see what fields and what content is indexed.
 
