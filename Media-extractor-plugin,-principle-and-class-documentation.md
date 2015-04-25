@@ -1,6 +1,6 @@
 ##Info
 Media-extractor plugin for Nutch 2 extracts media content from webpages.
-Installation is described on [this wiki page](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin).
+Installation is described on wiki page [instalation&usage](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin---installation&usage).
 #Principle
 
 ##Parse phase
