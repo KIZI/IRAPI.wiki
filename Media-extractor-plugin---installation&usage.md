@@ -144,7 +144,6 @@ PLUGIN_HOME/[plugin.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/
       `cp -r IRAPI/solr-example-conf/simple_core ~/app/solr-5.1.0/server/solr/`
   * add each core to index
    ![add core to Solr](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/solr_add_core.png)
-   ![all cores in Solr](https://github.com/KIZI/IRAPI/blob/master/wikipictures/solr_all_cores.png)
 
 3. Start Solr
   `./solr start -p 8983` => running on [http://localhost:8983/solr](http://localhost:8983/solr)
