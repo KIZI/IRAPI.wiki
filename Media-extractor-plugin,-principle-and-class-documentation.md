@@ -81,3 +81,6 @@ In index phase there are just one goal, read data and index them properly to rig
 In [MediaSOLRIndexWriter](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/MediaSOLRIndexWriter.java) is implemented a basic delete mechanism. This job runs once per week and cleans all entries.
 
 In our project we implemented also _out of box cleanup_ - on demand control in searching application. There is a special class [ResponseChecker] (https://github.com/KIZI/IRAPI/blob/master/search/src/main/java/eu/linkedtv/irapi/search/util/ResponseChecker.java), which writes to log each url that has not 200 response code. Each day a piece of scripted code simply removes all loggeg id from related indexes.
+
+## Testing
+In folder [media-extractor/src/test/](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor/src/test/) are prepared tests and useful methods like `getTestWebPage`, `printPageMediaInfo`, `runParsing` , which enables you to test your extractors out of box without Nutch (this saves a lot of time).
