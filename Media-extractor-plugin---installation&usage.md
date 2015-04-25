@@ -137,35 +137,40 @@ PLUGIN_HOME/[plugin.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/
 
 > Offten there are problems with dependencies: it can help to run `ant -lib ivy deploy`, just to download dependencies to the right place.
 
+## Solr setup
+1. Download Solr from [lucene.apache.org/solr](http://lucene.apache.org/solr/mirrors-solr-latest-redir.html).
+2. Setup Solr cores
+  * copy [cores](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/simple_core) to SOLR_CORE_DIR 
+      `cp -r IRAPI/solr-example-conf/simple_core ~/app/solr-5.1.0/server/solr/`
+  * add each core to index
+   ![add core to Solr](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/solr_add_core.png)
+   ![all cores in Solr](https://github.com/KIZI/IRAPI/blob/master/wikipictures/solr_all_cores.png)
+
+3. Start Solr
+  `./solr start -p 8983` => running on [http://localhost:8983/solr](http://localhost:8983/solr)
+ 
+> More about setting and configuring Solr - ([Solr tutorial](http://lucene.apache.org/solr/4_2_1/tutorial.html), [example cores](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/cores),[Solr configuration tutorial](http://www.installationpage.com/solr/solr-configuration-tutorial-schema-solrconfig-xml/),[Core admin](https://wiki.apache.org/solr/CoreAdmin))
+
 ## Write Extractors
-There is no easy general solution how to crawl images, video and audio urls. Each webpage has different approach how to serve data, so there is still need to write own extraction procedure. In this project we don't need any general solution how to load Extractors,so there is hardcoded class [SimpleDirectLinkedTVFactory](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/interfaces/SimpleDirectLinkedTVFactory.java). To implement own extractors change this class.
+There is no easy general solution how to crawl images, video and audio urls. Each webpage has different approach how to serve data, so there is still need to write own extraction procedure. In this project we don't need any general solution how to load Extractors, so there is hardcoded class [SimpleDirectLinkedTVFactory](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/interfaces/SimpleDirectLinkedTVFactory.java). To implement own extractors change this class.
+
+Only general working extractor is [ImageNodeExtractor](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/nodewalkextractors/ImageNodeExtractor.java).
 
 More about `extractors` principle on wiki page [Media-extractor-plugin,-principle-and-class-documentation](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin,-principle-and-class-documentation).
-
-## Run crawling
-1. Setup Solr cores
-  * copy [cores](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/cores) to SOLR_CORE_DIR 
-      `cp -r IRAPI/solr-example-conf/cores/ ~/app/solr-5.1.0/server/solr/`
-  * add each core to index
-![Solr adding core](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/add_core.png)
-
-2. Start Solr
-
-> More about setting and configuring Solr - ([Solr tutorial](http://lucene.apache.org/solr/4_2_1/tutorial.html), [example cores](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/cores),[Solr configuration tutorial](http://www.installationpage.com/solr/solr-configuration-tutorial-schema-solrconfig-xml/),[Core admin](https://wiki.apache.org/solr/CoreAdmin))
 
 ## Run crawling
 Crawling scripts - see [Nutch command line options](https://wiki.apache.org/nutch/CommandLineOptions) in the simples way you can do:
 
    * `./bin/nutch inject /path/to/injectdir/`
-   * `./bin/nutch generate -topN 1` => generated batch id: 1429961238-785567148 containing 1 URLs
+   * `./bin/nutch generate -topN 10`
    * `./bin/nutch fetch -all`
    * `./bin/nutch parse -all`
    * `./bin/nutch updatedb -all`
    * `./bin/nutch index -D solr.server.url="http://localhost:8983/solr/webpage" -all`
 
->NOTE: Other SOlr core urls are taken from conf/media_multi_index.properties
+>NOTE: Other Solr core urls are taken from conf/media_multi_index.properties
 
-> I recommend you to run first indexing agains SOLR schema.xml with `<dynamicField name="*" type="string" stored="true"  indexed="false"/>`. You will then better see what fields and what content is indexed.
+> I recommend you to run first indexing agains SOLR schema.xml with `<dynamicField name="*" type="string" stored="true" multiValued="true" indexed="false"/>`. You will then better see what fields and what content is indexed.
 
 
 3. If everything goes well you could see in your index crawled data.
@@ -173,7 +178,7 @@ Crawling scripts - see [Nutch command line options](https://wiki.apache.org/nutc
 ![Solr indexed result](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/indexresult.png)
 
 ## Final note
-To configure Nutch, Hbase, Solr and add plugin Media-extractor is not so easy. It takes me a month just to get it work somehow. This tutorial from scratch with all installations I complete in 3 hours. So this is kindly advice to be patient. 
+Configuration of Nutch, Hbase, Solr and Media-extractor plugin together is not so easy. It takes me a month just to get it work somehow and another months takes make it work as I want. This tutorial from scratch with all installations (also installation ant, maven, setting JAVA_HOME, etc.) takes me whole day. So this is kindly advice to be patient and don't nerve yourself. 
 
 Don't be afraid of any modification in code if you have other Nutch or Solr version.
 
