@@ -17,7 +17,8 @@ The selected frameworks represent the de facto standard in the open-source commu
 [Apache Nutch 2.3](http://nutch.apache.org/) is used as a highly extensible and scalable web crawler. [Apache Nutch 2.3](http://nutch.apache.org/) can run on a single machine, but it can also run in a cluster ([Apache Hadoop](https://hadoop.apache.org/)). [Apache Hadoop](https://hadoop.apache.org/) allows for the distributed processing of large data sets across clusters of computers.
 Plugin is a set of extensions, which correspond to the extension points defined by Nutch. Apache Nutch (in version 2.x) implements abstract storage layer, which enables to use a data store of choice. This abstraction is handled by [Apache Gora](gora.apache.org), a new source open source framework providing an in-memory data model and persistence for big data.
 
-For Nutch we implement media-extractor plugin and must very little change the core source code. So rebuild is neccessary. More about whole plugin on [[media-extractor wikipage|Media-extractor-plugin]]. 
+For Nutch we implement media-extractor plugin and must very little change the core source code. So rebuild is neccessary.
+See wiki pages [instalation&usage](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin---installation&usage) and [principle and class documentation](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin,-principle-and-class-documentation). 
 
 ### Index
 [Apache Solr](solr.apache.org) is an advanced search platform based on [Apache Lucene](lucene.apache.org). Major features are powerful full-text search, faceted search, near real-time indexing, database integration and more. Additionally, Solr provides comprehensive web-based administration interfaces.
