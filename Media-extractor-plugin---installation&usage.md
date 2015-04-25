@@ -27,7 +27,7 @@ Principle and class documentation have separate wiki pages [Media-extractor-plug
 
 ![red imports Eclipse](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/step_1_import_plugin.png)
 
-* **4)** Next step is change in _ org.apache.nutch.indexer.NutchDocument_.
+* **4)** Next step is change in `org.apache.nutch.indexer.NutchDocument`.
 ![red NutchDocument Eclipse](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/red_nutchdocument.png)
 
  You can change code or copy already modified file from folder [modified_NutchDocument](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/modified_NutchDocument/NutchDocument.java).
@@ -45,6 +45,10 @@ private List<Media> media;
 ```
 
 That is all changes in Nutch. Nothing more.
+
+* **5)** Now there should stay red only those files that contains `JSOUP`dependencies. This will be solved after dependencies are resolved. See next steps.
+
+![red jsoup dependencies](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/red_jsoup_dependencies.png)
 
 ## Plugin configuration
 > Plugin preparation to run with Nutch is good described on official [Nutch wiki]( http://wiki.apache.org/nutch/WritingPluginExample).
@@ -73,6 +77,8 @@ Example [nutch-site.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/
 ### Configure properties for indexing
 File [media_multi_index.properties](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/conf/media_multi_index.properties) are properties used for determine the index cores setting.
 
+`cp IRAPI/nutch-plugin/media-extractor/conf/media_multi_index.properties apache-nutch-2.3/conf/`
+
 Format of one row is TYPE\_proprety\_name=VALUE . TYPE is a name of type (image,video,audio,webpage).
 
         video_solr_url=http://localhost:8983/solr/videocore
@@ -87,6 +93,7 @@ Format of one row is TYPE\_proprety\_name=VALUE . TYPE is a name of type (image,
 With this properties operates class [IndexPool](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/indexwriter/media/IndexPool.java).
 
 ### JSON dependency
+> PLUGIN_HOME is usualy apache-nutch-2.3/src/plugin/media-extractor
 
 PLUGIN_HOME/[ivy.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/ivy.xml)
 ```
@@ -106,21 +113,48 @@ PLUGIN_HOME/[plugin.xml](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/
 ### plugin.xml
 [plugin.xml file](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/plugin.xml)
 
+### Nutch build must know about new plugin
+* in NUTCH_HOME/src/plugin/build.xml add 
+
+```
+<target name="deploy">
+     <ant dir="media-extractor" target="deploy"/>
+```
+
+```
+  <target name="test">
+     <ant dir="media-extractor" target="test"/>
+```
+
+```
+ <target name="clean">
+    <ant dir="media-extractor" target="clean"/>
+```
+
+## Build
+1. In NUTCH_HOME/**default.properties** don't forget to change javac.version= 1.6 to **javac.version= 1.7**
+2. In NUTCH_HOME run `ant runtime`
+> Offten there are problems with dependencies: it can help to run `ant -lib ivy deploy`, just to download dependencies to the right place.
+
 ## Write Extractors
 There is no easy general solution how to crawl images, video and audio urls. Each webpage has different approach how to serve data, so there is still need to write own extraction procedure. In this project we don't need any general solution how to load Extractors,so there is hardcoded class [SimpleDirectLinkedTVFactory](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/interfaces/SimpleDirectLinkedTVFactory.java). To implement own extractors change this class.
 
-More about principle on wiki page [Media-extractor-plugin,-principle-and-class-documentation](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin,-principle-and-class-documentation).
+More about `extractors` principle on wiki page [Media-extractor-plugin,-principle-and-class-documentation](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin,-principle-and-class-documentation).
 
-## Build and run
-1. In NUTCH_HOME/default.properties don't forget to change javac.version= 1.6 to javac.version= 1.7
-2. In NUTCH_HOME run `ant runtime`
-> Offten there are problems with dependencies: it can help to run ant -lib ivy deploy, just to download dependencies to the right place.
-3. Setup and start Solr ([Solr tutorial](http://lucene.apache.org/solr/4_2_1/tutorial.html), [example cores](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/cores),[Solr configuration tutorial](http://www.installationpage.com/solr/solr-configuration-tutorial-schema-solrconfig-xml/),[Core admin](https://wiki.apache.org/solr/CoreAdmin))
-4. Run crawling scripts - see [Nutch command line options](https://wiki.apache.org/nutch/CommandLineOptions)
+## Run crawling
+1. Setup and start Solr ([Solr tutorial](http://lucene.apache.org/solr/4_2_1/tutorial.html), [example cores](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/cores),[Solr configuration tutorial](http://www.installationpage.com/solr/solr-configuration-tutorial-schema-solrconfig-xml/),[Core admin](https://wiki.apache.org/solr/CoreAdmin))
+2. Run crawling scripts - see [Nutch command line options](https://wiki.apache.org/nutch/CommandLineOptions)
 
 > I recommend you to run first indexing agains SOLR schema.xml with `<dynamicField name="*" type="string" stored="true"  indexed="false"/>`. You will then better see what fields and what content is indexed.
 
 
-5. If everything goes well you could see in your index crawled data. However, this proces and configuration is not so easy. Good luck.
+3. If everything goes well you could see in your index crawled data.
 
 ![Solr indexed result](https://raw.githubusercontent.com/KIZI/IRAPI/master/wikipictures/indexresult.png)
+
+## Final note
+To configure Nutch,Hbase,Solr and add plugin Media-extractor is not so easy. It takes me a month just to get it work somehow. This tutorial from scratch with all instalations I complete in 3 hours. So this is kindly advice to be patient. 
+
+Don't be afraid of any modification in code if you have other Nutch or Solr version.
+
+Good luck.
