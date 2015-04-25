@@ -145,6 +145,12 @@ More about `extractors` principle on wiki page [Media-extractor-plugin,-principl
 ## Run crawling
 1. Setup and start Solr ([Solr tutorial](http://lucene.apache.org/solr/4_2_1/tutorial.html), [example cores](https://github.com/KIZI/IRAPI/tree/master/solr-example-conf/cores),[Solr configuration tutorial](http://www.installationpage.com/solr/solr-configuration-tutorial-schema-solrconfig-xml/),[Core admin](https://wiki.apache.org/solr/CoreAdmin))
 2. Run crawling scripts - see [Nutch command line options](https://wiki.apache.org/nutch/CommandLineOptions)
+   * `./bin/nutch inject /path/to/injectdir/`
+   * `./bin/nutch generate -topN 1` => generated batch id: 1429961238-785567148 containing 1 URLs
+   * `./bin/nutch fetch -all`
+   * `./bin/nutch parse -all`
+   * `./bin/nutch updatedb -all`
+   * `./bin/nutch index -D solr.server.url="http://localhost:8983/solr/webpage" -all`
 
 > I recommend you to run first indexing agains SOLR schema.xml with `<dynamicField name="*" type="string" stored="true"  indexed="false"/>`. You will then better see what fields and what content is indexed.
 
