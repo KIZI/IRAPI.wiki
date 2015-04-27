@@ -35,7 +35,7 @@ Extractors are loaded via [ExtractorFactory](https://github.com/KIZI/IRAPI/blob/
 ```
 
 ### Example Extractors
-In folders [parse/media/jsoup](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/jsoup),[parse/media/plaintex](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/plaintex),[parse/media/nodewalkextractors](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/nodewalkextractors) are example extractors representing some different types of extraction procedures.
+Folders [parse/media/jsoup](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/jsoup),[parse/media/plaintex](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/plaintex),[parse/media/nodewalkextractors](https://github.com/KIZI/IRAPI/tree/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/nodewalkextractors) contain example extractors representing some different types of extraction procedures.
 
 * [ImageNodeExtractor](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/nodewalkextractors/ImageNodeExtractor.java) - represents possible solution **how to crawl images in Nutch.**
 * [PlainPatternExtractor](https://github.com/KIZI/IRAPI/blob/master/nutch-plugin/media-extractor/src/java/org/apache/nutch/parse/media/plaintex/PlainPatternExtractor.java) searches only valid media urls in plain text (example http://video.com/video.mp4) and adds textual information from header tags.
