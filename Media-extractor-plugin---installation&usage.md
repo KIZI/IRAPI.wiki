@@ -2,7 +2,7 @@
 This document describes on the media-extractor example how to implement plugin for Nutch 2. Purpose of Media-extractor plugin is to extract different media types from webpage, store and index them. Implemented extension points are `ParseFilter`,`IndexingFilter` and `IndexWriter`.
 Primary it was implemented to crawl images, videos and audios, but the concept is reusable for other types of content.
 
-Principle and class documentation have separate wiki pages [Media-extractor-plugin,-principle-and-class-documentation](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin,-principle-and-class-documentation).
+Principle and implementation details are described in separate wiki pages [Media-extractor-plugin----developer-perspectiveation](https://github.com/KIZI/IRAPI/wiki/Media-extractor-plugin----developer-perspective).
 
 ## Prerequsities
 * JDK 7
